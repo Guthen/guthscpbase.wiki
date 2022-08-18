@@ -1,0 +1,131 @@
+## Creating the file structure
+Consider the following as the module file structure:
+```lua
+lua/
+└── guthscp/
+    └── modules/
+         └── <module_id>/
+             ├── <*/>      --  optional folders containing lua files
+             ├── <*.lua>   --  optional lua files
+             └── main.lua  --  the entry point
+```
+
+You have to create a folder in `lua/guthscp/modules/` and its `main.lua` which is the file where all the module informations *─ such as the author name, version, file requires, dependencies, the configuration, etc..* must be defined. The **name of your module folder** will be used by the module system as **your module identifier** in the code, thus name it carefully. I personally advise writing in lower-case (so it do not cause issues on Linux servers) without spaces (so it's easier to access in the code later), for instance: `guthscpkeycard`, `guthscp096` and so on..
+
+You can then optionally create as many `.lua` files and folders as you want and freely organise them. As everything is parented to your unique module folder, you don't have to worry about conflicting file names.
+
+## Defining the module
+Open your `main.lua` and start by creating a `MODULE` local table which you return at the end of the file as follow:
+```lua
+local MODULE = {}
+
+return MODULE
+```
+The `MODULE` table is what defines your module, it will contains various informations like, as stated before, your author name, the module version, files & folders to includes, the dependencies, etc.. 
+
+Now, you have to fill your `MODULE` table with the required properties:
+```lua
+local MODULE = {
+    name = "My Module",
+    author = "Me",
+    version = "1.0.0-dev",
+    description = "My module is awesome! :)",
+    icon = "icon16/new.png",
+}
+```
+This is the bare minimum to make a module register through the module system ~~and to see it on the `guthscpbase` menu.~~
+Of course, edit them as you'll like.
+
+### Module Properties
+You may want to see the full list of available properties, so here it is.
+
+#### `<string>` **`name`**
+Name of the module, used in the menu
+
+#### `<string>` **`author`**
+Author of the module, used in the menu
+
+#### `<string>` **`version`**
+[Semantic Version](https://semver.org) of the module, used for dependency and online version checking. **Pre-Release** labels are supported but **Build Metadata** are not.
+
+#### **`(optional)`** `<string>` **`description="No description"`**
+Description of the module, used in the menu. Multilines string are supported.
+
+#### **`(optional)`** `<string>` **`icon="icon16/brick.png"`**
+Icon path of the module, used in the menu. The pointed material must be a 16x16px image, use a [Silkicon](http://www.famfamfam.com/lab/icons/silk/preview.php) or make your own.
+
+#### **`(optional)`** `<table>` **`dependencies={}`**
+A `<string>`/`<string>` dictionary declaring the required modules and their versions to check by the module system before initializing this module. The key must be the module's identifier and the value must be the minimum compatible version. 
+
+If a **dependency** have a **lower local version than the required version** defined in this dictionary, **this module WILL instantly fail to initialize** and an error message will be visible in the console. Using a dependency pre-release version (=having a `-<tag>` at the end of the version, for instance: `1.0.0-dev`) with the same major, minor and patch versions as the required WILL bypass this rule and will log a warning message instead.
+
+You should always have the `base` module as a dependency, in order to ensure that a compatible version of `guthscpbase` with your module will be used on the server.
+
+For example:
+```lua
+dependencies = {
+    base = "2.0.0",
+    --  add more dependencies here..
+},
+```
+
+#### **`(optional)`** `<table>` **`requires={}`**
+A `<string>`/`<@guthscp.REALMS>` dictionary declaring the files and folders relative to your module's folder to load during the initialization phase. The key must be the relative path and the value must be the including realm (either `guthscp.REALMS.SERVER`, `guthscp.REALMS.CLIENT` or `guthscp.REALMS.SHARED`).
+
+Requiring a folder WILL NOT require all its sub-folders recursively, you have to list all sub-folders manually or to do it yourself in the `MODULE:init` (you can use `@guthscp.require_folder`).
+
+For example, considering this module's file structure:
+```lua
+my_module/
+├── client/         --  client files
+│   ├── subdir/
+│   │   └── myfile.lua
+│   ├── file1.lua
+│   └── file2.lua
+│   server/
+│   ├── myfile.lua  --  server file
+│   └── ignore.lua  --  I don't want this file to be loaded
+├── myfile.lua      --  shared file
+└── main.lua        --  the entry point
+```
+The following `requires`..:
+```lua
+requires = {
+    ["client/"] = guthscp.REALMS.CLIENT,            --  load all folder's files (not recursive!)
+    ["server/myfile.lua"] = guthscp.REALMS.SERVER,  --  only load `server/myfile.lua`
+    ["myfile.lua"] = guthscp.REALMS.SHARED,         --  works also on root's folder
+},
+```
+..will load the following files to their respecting realm-side:
+```lua
+my_module/
+├── client/         --  clientside
+│   ├── file1.lua
+│   └── file2.lua
+│   server/         --  serverside
+│   └── myfile.lua
+└── myfile.lua      --  shared
+```
+
+#### **`(optional)`** `<string>` **`version_url=nil`**
+URL to a (preferably) raw body page where the online version will retrieved. If your module is available on a public Github repository, you can put the raw URL of the `main.lua` file.
+
+#### **`(internal)`** `<string>` **`id`**
+Identifier of the module, used for registering in the configuration and the module systems. **This variable SHOULD NOT be edited manually, this is automatically set to your module folder's name!**
+
+#### **`(internal)`** `<table>` **`_`**
+Internal table used by the module system to store states. You should not edit them.
+
+##### `<bool>` **`is_initialized=false`**
+Is the module fully initialized? Set to `true` after `MODULE:init` method has been called by the module system.
+
+##### `<@guthscp.VERSION_STATES>` **`version_check=guthscp.VERSION_STATES.NONE`**
+Current state of the local version, set by the online version checking. If `MODULE.version_url` is equal to `nil`, the variable will never change and the following will not occur. 
+
+Set to `guthscp.VERSION_STATES.PENDING` during module initialization. During the hook `GM:InitPostEntity`, a timer will be created to retrieve online versions of all the modules which have `MODULE.version_url` set. When the remote version is retrieved, `MODULE.version_check` will be set to either `guthscp.VERSION_STATES.UPDATE` or `guthscp.VERSION_STATES.OUTDATE` depending on the comparison result between the local and the online versions. 
+
+##### `<string>` **`online_version="0.0.0"`**
+Version retrieved by the online version checking. Set at the same time as `MODULE.version_check`'s final result.
+
+##### `<table>` **`warnings={}`**
+List of registered warnings, useful to alert users of something in the module's page menu. Used by the method `MODULE:add_warning`, which you can use. The module system use it to alert from **updates** (using online version checking), different **dependency's major version** and usage of **development versions**.
