@@ -1,4 +1,4 @@
-## Creating the module structure
+## Creating the folder structure
 Consider the following as the module file structure:
 ```
 lua/
