@@ -1,6 +1,6 @@
 ## Creating the file structure
 Consider the following as the module file structure:
-```
+```lua
 lua/
 └── guthscp/
     └── modules/
