@@ -79,7 +79,7 @@ For example, considering this module's file structure:
 my_module/
 ├── client/         --  client files
 │   ├── subdir/
-│   │   └── myfile.lua
+│   │   └── ignore.lua
 │   ├── file1.lua
 │   └── file2.lua
 │   server/
