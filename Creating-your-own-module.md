@@ -1,4 +1,4 @@
-## Creating the file structure
+## Setting up the file structure
 Consider the following as the module file structure:
 ```lua
 lua/
