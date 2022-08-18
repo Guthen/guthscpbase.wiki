@@ -14,4 +14,5 @@ You have to create a folder in `lua/guthscp/modules/` and its `main.lua` which i
 
 You can then optionally create as many `.lua` files and folders as you want and freely organise them. As everything is parented to your unique module folder, you don't have to worry about conflicting file names.
 
-#### TODO: continue..
+## Defining the module
+TODO!
