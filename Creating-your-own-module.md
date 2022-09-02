@@ -33,7 +33,7 @@ local MODULE = {
     icon = "icon16/new.png",
 }
 ```
-This is the bare minimum to make a module register through the module system ~~and to see it on the `guthscpbase` menu.~~
+This is the bare minimum to make a module register through the module system and to see it in the `guthscpbase` menu.
 Of course, edit them as you'll like.
 
 ### Module Properties
@@ -128,4 +128,4 @@ Set to `guthscp.VERSION_STATES.PENDING` during module initialization. During the
 Version retrieved by the online version checking. Set at the same time as `MODULE.version_check`'s final result.
 
 ##### `<table>` **`warnings={}`**
-List of registered warnings, useful to alert users of something in the module's page menu. Used by the method `MODULE:add_warning`, which you can use. The module system use it to alert from **updates** (using online version checking), different **dependency's major version** and usage of **development versions**.
+List of registered warnings, useful to alert users of something in the module's page menu. Used by methods `MODULE:add_warning` and `MODULE:add_error`, which you can use. The module system use it to alert from **updates** (using online version checking), different **dependency's major version** and usage of **development versions**.
