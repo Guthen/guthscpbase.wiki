@@ -23,7 +23,7 @@ local WORKAROUND = {}
 
 guthscp.workaround.register( "my_workaround_id", WORKAROUND )
 ```
-The `WORKAROUND` table is what defines your workaround, it will contains properties like the name, the targeted realm & methods that you will define.
+The `WORKAROUND` table is what defines your workaround, it will contains properties like the name, the targeted realm & methods that you will define. You also have to **specify the identifier of your workaround** yourself in the registering function call: **choose a unique & recognizable name** so it doesn't conflict with any other workarounds.
 
 Now, you should fill the required properties:
 ```lua
