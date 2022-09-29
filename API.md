@@ -39,6 +39,9 @@ The documentation of all the functions in `guthscpbase` are made and will remain
 		+ [`helpers.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/helpers.lua): utility functions for semantic versioning
 		+ [`table.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/table.lua): utility functions for table manipulation
 	+ [`modules/base/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/guthscp/modules/base)
+		+ [`workarounds/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/guthscp/modules/base/workarounds)
+			+ [`cptbase_shouldcollide.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/workarounds/cptbase_shouldcollide.lua): workaround for fixing CPTBase's `ShouldCollide` hook conflict
+			+ [`playable_piano_playeruse.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/workarounds/playable_piano_playeruse.lua): workaround for fixing Playable Piano's `PlayerUse` conflict
 		+ [`main.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/main.lua): entry point of the `base` module, useful to get a real module example 
 		+ [`unit_test.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/unit_test.lua): development unit testing file, actually used for `guthscp.helpers.compare_versions`
 + [`vgui/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/vgui)
