@@ -33,6 +33,7 @@ The documentation of all the functions in `guthscpbase` are made and will remain
 				+ [`sound.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/sound.lua): function to play a client sound
 				+ [`npcs.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/npcs.lua): managing a list of active NPCs
 				+ [`team.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/team.lua): utility functions for getting active SCPs players & managing the `TEAM_` names
+				+ [`world.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/world.lua): utility functions for using 3D space
 		+ [`module/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/guthscp/keter/module)
 			+ [`loader.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/module/loader.lua): module loader system, handle everything
 			+ [`meta.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/module/meta.lua): define the `MODULE` class: its properties and its methods
