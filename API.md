@@ -30,8 +30,10 @@ The documentation of all the functions in `guthscpbase` are made and will remain
 
 			+ [`shared/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/guthscp/keter/core/shared)
 				+ [`data.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/data.lua): utility functions for data files management 
-				+ [`sound.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/sound.lua): function to play a client sound
+				+ [`event_handler.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/event_handler.lua): class to handle custom events listeners
 				+ [`npcs.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/npcs.lua): managing a list of active NPCs
+				+ [`players_filter.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/players_filter.lua): class to filter list of players, useful to manage a list of SCPs
+				+ [`sound.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/sound.lua): function to play a client sound
 				+ [`team.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/team.lua): utility functions for getting active SCPs players & managing the `TEAM_` names
 				+ [`world.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/world.lua): utility functions for using 3D space
 		+ [`module/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/guthscp/keter/module)
@@ -44,6 +46,6 @@ The documentation of all the functions in `guthscpbase` are made and will remain
 			+ [`cptbase_shouldcollide.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/workarounds/cptbase_shouldcollide.lua): workaround for fixing CPTBase's `ShouldCollide` hook conflict
 			+ [`playable_piano_playeruse.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/workarounds/playable_piano_playeruse.lua): workaround for fixing Playable Piano's `PlayerUse` conflict
 		+ [`main.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/main.lua): entry point of the `base` module, useful to get a real module example 
-		+ [`unit_test.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/unit_test.lua): development unit testing file, actually used for `guthscp.helpers.compare_versions`
+		+ [`unit_test.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/unit_test.lua): development unit testing file, actually used for `guthscp.helpers.compare_versions` & `guthscp.event_handler`
 + [`vgui/`](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/lua/vgui)
 	+ [`guthscp_label_icon.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/vgui/guthscp_label_icon.lua): clickable vgui containing a left-anchored icon and a label
