@@ -32,6 +32,7 @@ The documentation of all the functions in `guthscpbase` are made and will remain
 				+ [`data.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/data.lua): utility functions for data files management 
 				+ [`event_handler.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/event_handler.lua): class to handle custom events listeners
 				+ [`npcs.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/npcs.lua): managing a list of active NPCs
+				+ [`player_message.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/player_message.lua): utility function to draw a message at the bottom of the screen of a player
 				+ [`players_filter.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/players_filter.lua): class to filter list of players, useful to manage a list of SCPs
 				+ [`sound.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/sound.lua): function to play a client sound
 				+ [`team.lua`](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/core/shared/team.lua): utility functions for getting active SCPs players & managing the `TEAM_` names
