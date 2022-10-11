@@ -38,7 +38,23 @@ local MODULE = {
 This is the bare minimum to make a module register through the module system and to see it in the `guthscpbase` menu. 
 Of course, edit them as you'll like.
 
-Your module is now registered in the `guthscp.modules` table. You may want access to it (for instance in your other scripts files) by using `guthscp.modules.<id>`. 
+Your module is now registered in the `guthscp.modules` table. You may want access to it (for instance in your other scripts files) by using `guthscp.modules.<my_module_id>`. 
+
+### Enabling Hot-Reload
+As you are developping your own module, you may want to do changes to your files without having to reload the server/game.
+
+This is really simple, you just have to call the function `guthscp.module.hot_reload` before the `return MODULE` of your `main.lua`:
+```lua
+local MODULE = {
+    --  my properties
+    --  ...
+}
+
+guthscp.module.hot_reload( "<my_module_id>" )
+return MODULE
+```
+
+Now, each time you want to reload your module properties, dependencies, configuration or requires in-game, you just have to save your `main.lua` (gmod's hot reload will run the file and so this function will reload the entire module).
 
 ### Module Properties
 You may want to see the full list of available properties, so here it is.
