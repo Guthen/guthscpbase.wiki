@@ -57,7 +57,10 @@ Icon path of the module, used in the menu. The pointed material must be a 16x16p
 #### **`(optional)`** `<table>` **`dependencies={}`**
 A `<string>`/`<string>` dictionary declaring the required modules and their versions to check by the module system before initializing this module. The key must be the module's identifier and the value must be the minimum compatible version. 
 
-If a **dependency** have a **lower local version than the required version** defined in this dictionary, **this module WILL instantly fail to initialize** and an error message will be visible in the console. Using a dependency pre-release version (=having a `-<tag>` at the end of the version, for instance: `1.0.0-dev`) with the same major, minor and patch versions as the required WILL bypass this rule and will log a warning message instead.
+If a **dependency** is not found, **this module WILL instantly fail to initialize** and an error message will be visible in the console.
+
+If a **dependency** have a **lower local version than the required version** defined in this dictionary, **this module WILL instantly fail to initialize** and an error message will be visible in the console. 
+Using a dependency pre-release version (=having a `-<tag>` at the end of the version, for instance: `1.0.0-dev`) with the same major, minor and patch versions as the required WILL bypass this rule and will log a warning message instead.
 
 You should always have the `base` module as a dependency, in order to ensure that a compatible version of `guthscpbase` with your module will be used on the server.
 
