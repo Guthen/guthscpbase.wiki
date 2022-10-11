@@ -10,7 +10,9 @@ lua/
              └── main.lua  --  the entry point
 ```
 
-You have to create a folder in `lua/guthscp/modules/` and its `main.lua` file where all the module informations *─ such as the author name, version, file requires, dependencies, the configuration, etc..* must be defined. The **name of your module folder** will be used by the module system as **your module identifier** in the code, thus name it carefully. I personally advise writing in lower-case (so it do not cause issues on Linux servers) without spaces (so it's easier to access in the code later), for instance: `guthscpkeycard`, `guthscp096` and so on..
+You have to create a folder in `lua/guthscp/modules/` and its `main.lua` file where all the module informations *─ such as the author name, version, file requires, dependencies, the configuration, etc..* must be defined. 
+
+The **name of your module folder** is **very important** since it will be used by the module system as **your module identifier** in the code, thus name it carefully. I personally advise writing in lower-case (so it do not cause issues on Linux servers) without spaces (so it's easier to access in the code later), for instance: `guthscpkeycard`, `guthscp096` and so on..
 
 You can then optionally create as many `.lua` files and folders as you want and freely organise them. As everything is parented to your unique module folder, you don't have to worry about conflicting file names.
 
@@ -33,8 +35,10 @@ local MODULE = {
     icon = "icon16/new.png",
 }
 ```
-This is the bare minimum to make a module register through the module system and to see it in the `guthscpbase` menu.
+This is the bare minimum to make a module register through the module system and to see it in the `guthscpbase` menu. 
 Of course, edit them as you'll like.
+
+Your module is now registered in the `guthscp.modules` table. You may want access to it (for instance in your other scripts files) by using `guthscp.modules.<id>`. 
 
 ### Module Properties
 You may want to see the full list of available properties, so here it is.
