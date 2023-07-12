@@ -152,3 +152,86 @@ Version retrieved by the online version checking. Set at the same time as `MODUL
 
 ##### `<table>` **`warnings={}`**
 List of registered warnings, useful to alert users of something in the module's page menu. Used by methods `MODULE:add_warning` and `MODULE:add_error`, which you can use. The module system use it to alert from **updates** (using online version checking), different **dependency's major version** and usage of **development versions**.
+
+## Customizing the Menu
+By setting the `MODULE.menu`, you will be able to customize your module's menu.
+
+The setup should look like this:
+```lua
+local MODULE = {
+    --  some properties...
+}
+
+MODULE.menu = {
+    --  here we will customize our menu:
+    --  config = {},
+    --  pages = {},
+    --  details = {},
+}
+
+--  some code...
+
+return MODULE
+```
+
+### Adding configuration
+*TODO*
+
+### Adding pages
+*TODO*
+
+### Adding details
+By default, some module properties will show in the sidebar, such as:
++ the **author** name
++ the local **version**
++ the remote **version** (if `MODULE.version_url` was set and the request was successful)
+
+If you want to customize your module's sidebar such as adding informations & links, you have to specify the `details` table variable and add all the content you want. 
+
+Each **string** element will show as a category in the sidebar.
+You can also give a structured **table** to create links, actions or texts:
+#### Structure
+##### `<string>` **`text`**
+Text of the label
+
+##### **`(optional)`** `<string>` **`icon=nil`**
+Icon path of the detail, used in the menu. The pointed material must be a 16x16px image, use a [Silkicon](http://www.famfamfam.com/lab/icons/silk/preview.php) or make your own. You can also use the [icons](https://github.com/Guthen/guthscpbase/tree/remaster-as-modules-based/materials/guthscp/icons) released with the base. 
+
+##### **`(optional)`** `<string>` **`url=nil`**
+URL to open when the user clicks on this detail. NOT compatible with the `callback` property.
+
+##### **`(optional)`** `<function>` **`callback=nil`**
+Custom callback to run when the user clicks on this detail. NOT compatible with the `url` property.
+
+#### Example
+Code from [base](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/main.lua) module:
+```lua
+MODULE.menu = {
+	details = {
+		"Wiki",
+		{
+			text = "Read Me",
+			icon = "icon16/information.png",
+			url = "https://github.com/Guthen/guthscpbase/blob/master/README.md",
+		},
+		{
+			text = "API",
+			icon = "icon16/script_code.png",
+			url = "https://github.com/Guthen/guthscpbase/wiki/API",
+		},
+		--  ...
+		"Social",
+		{
+			text = "Github",
+			icon = "guthscp/icons/github.png",
+			url = "https://github.com/Guthen/guthscpbase",
+		},
+		{
+			text = "Steam",
+			icon = "guthscp/icons/steam.png",
+			url = "https://steamcommunity.com/sharedfiles/filedetails/?id=2139692777",
+		},
+		--  ...
+	},
+}
+```
