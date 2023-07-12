@@ -54,20 +54,40 @@ Is the workaround currently enabled? Set by `@WORKAROUND:set_enabled`.
 Is the workaround able to be enabled? Set to the result of `@WORKAROUND:init` method when called by the workaround system.
 
 ### Workaround Methods
-#### [**`(overridable)`** `<bool>` **`WORKAROUND:init()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L15-L23)
-Method to override, called when the workaround is getting initialized, either during the `GM:InitPostEntity` hook or during the registering if the hook already passed (for hot reload).
+#### [**`(overridable)`** `<bool>` **`WORKAROUND:init()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L17-L25)
+Method to override, called when the workaround is getting initialized, either during the `GM:InitPostEntity` hook or immediatly for hot reload.
 
-You have to return a boolean value, specifying if the workaround can be enabled later on: useful to indicate that your workaround can't function due to a lack of a certain hook/dependency.
+You have to return a boolean value, specifying if the workaround is active: useful to indicate that your workaround can't function due to a lack of a certain hook/dependency.
 
-#### [**`(overridable)`** `<void>` **`WORKAROUND:on_enabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L111-L112)
+#### [**`(overridable)`** `<void>` **`WORKAROUND:on_enabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L190-L191)
 Method to override, called when the workaround is enabled on the targeted realm.
 
-#### [**`(overridable)`** `<void>` **`WORKAROUND:on_disabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L114-L115)
+#### [**`(overridable)`** `<void>` **`WORKAROUND:on_disabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L193-L194)
 Method to override, called when the workaround is disabled on the targeted realm.
 
 
-#### [`<bool>` **`WORKAROUND:get_hook( name, id )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L25-L49)
-#### [`<bool>` **`WORKAROUND:is_enabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L51-L53)
-#### [`<bool>` **`WORKAROUND:is_active()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L55-L57)
-#### [`<void>` **`WORKAROUND:set_enabled( is_enabled )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L59-L88)
-#### [`<void>` **`WORKAROUND:sync()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L90-L109)
+#### [`<bool>` **`WORKAROUND:register_hook( slot, name, id )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L27-L59)
+Register the current callback of the specified hook at given slot. Returns whether the hook has been found
+
+#### [`<bool>` **`WORKAROUND:find_hook( slot, name, condition )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L61-L82)
+Find a hook matching the callback condition and register it at given slot. Useful for finding hooks with randomized identifiers. Returns whether the hook has been found
+
+#### [`<bool>` **`WORKAROUND:override_hook( slot, callback )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L84-L98)
+Override the game hook's callback at given slot. Doesn't modify the internal registery
+
+#### [`<bool>` **`WORKAROUND:remove_hook( slot )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L100-L113)
+Delete the game hook's callback at given slot. Doesn't modify the internal registery
+
+#### [`<bool>` **`WORKAROUND:restore_hook( slot )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L115-L128)
+Restore the game hook's callback at given slot to registered callback. Doesn't modify the internal registery
+
+#### [`<bool>` **`WORKAROUND:is_enabled()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L130-L132)
+#### [`<bool>` **`WORKAROUND:is_active()`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L134-L136)
+
+#### [`<void>` **`WORKAROUND:set_enabled( is_enabled )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L138-L167)
+Change enabled state if the workaround is active. 
+
+***NOTE: read source code docs***
+
+#### [`<void>` **`WORKAROUND:sync( ply )`**](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/keter/workaround/meta.lua#L169-L188)
+Synchronizes the workaround either to server (if called on client), to given player (if `ply` is set) or to everyone.
