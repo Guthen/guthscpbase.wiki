@@ -177,8 +177,43 @@ return MODULE
 ### Adding configuration
 *TODO*
 
+
 ### Adding pages
-*TODO*
+Pages are additionals [DForms](https://wiki.facepunch.com/gmod/DForm) that will be created in the module's menu. 
+
+To do so, you need to specify the `pages` table variable. 
+
+Each 'page' element must be a `function<DForm>` which will modify its own form as you want it to be.
+
+#### Example
+**Work-Arounds** page, code from [base](https://github.com/Guthen/guthscpbase/blob/remaster-as-modules-based/lua/guthscp/modules/base/main.lua) module:
+```lua
+MODULE.menu = {
+	pages = {
+		--  workaround
+		function( form )
+			form:SetName( "Work-Arounds" )
+
+			form:Help( "This is where you can toggle fixes of other addons" )
+
+			--  populate workarounds
+			local checkboxes = {}
+			for k, v in pairs( guthscp.workarounds ) do
+				local checkbox = form:CheckBox( v.name )
+				checkbox:SetChecked( v:is_enabled() )
+				checkbox:SetDisabled( not v:is_active() )
+				checkboxes[k] = checkbox
+			end
+
+			--  apply changes
+			local button = form:Button( "Apply" )
+			function button:DoClick()
+				--  some non-related code...
+			end
+		end,
+	},
+}
+```
 
 ### Adding details
 By default, some module properties will show in the sidebar, such as:
