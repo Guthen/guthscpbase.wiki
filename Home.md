@@ -1,1 +1,1 @@
-Welcome to the guthscpbase wiki!
+Access the wiki [here](https://guthen.gitbook.io/guthscp/)!
